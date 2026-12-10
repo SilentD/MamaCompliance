@@ -4,9 +4,10 @@ import hmac
 import secrets
 from datetime import datetime, timedelta, timezone
 from typing import Dict, Any, Optional
+import streamlit as st
 import jwt
 
-JWT_SECRET = os.environ.get("JWT_SECRET", "smme_compliance_secure_jwt_secret_key_32bytes_min")
+JWT_SECRET = st.secrets.get("JWT_SECRET")
 
 class AuthManager:
     """Manages user authentication, PBKDF2 password hashing, JWT sessions, and per-user encryption keys."""
