@@ -6,3 +6,6 @@ requests
 groq
 playwrite
 pymongo
+pillow
+pytesseract
+pypdf

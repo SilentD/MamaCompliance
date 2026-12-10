@@ -1,12 +1,14 @@
+.*
+.git
 .env
 .adk/
-/.streamlit/
+.streamlit/
 venv/
-/agents/__pychache__/
-/core/__pychache__/
-/data/__pychache__/
-/src/__pychache__/
-/tools/__pychache__/
+agents/__pychache__/
+core/__pychache__/
+data/__pychache__/
+src/__pychache__/
+tools/__pychache__/
 
 
 

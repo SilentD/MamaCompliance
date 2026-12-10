@@ -17,21 +17,40 @@ class ComplianceStatus(BaseModel):
 
 class FinancialOverview(BaseModel):
     rolling_revenue_12m: float = 245000.00
-    estimated_vat_due: float = 0.0  # Below R1M threshold
+    estimated_vat_due: float = 0.0  # Below R1M compulsory VAT threshold
     provisional_tax_estimate: float = 14200.00
     last_receipt_logged: Optional[str] = "2026-10-25"
     bank_account_verified: bool = True
 
+
+class TenderDocument(BaseModel):
+    name: str
+    url: str
+    upload_date: Optional[str] = None
+
 class TenderOpportunity(BaseModel):
-    id: str
+    id: str  # e.g., "GMQ016/26-27"
     title: str
-    issuer: str
-    value: str
+    category: str = "General"
+    tender_type: str = "Tender"  # e.g., "Request for Quotation"
+    issuer: str  # Organ of State, e.g., "George Municipality"
+    province: str = "National"
+    delivery_location: Optional[str] = None
+    date_published: Optional[str] = None
     closing_date: str
-    required_docs: List[str]
+    esubmission: bool = False
+    contact_person: Optional[str] = None
+    contact_email: Optional[str] = None
+    contact_phone: Optional[str] = None
+    has_briefing: bool = False
+    compulsory_briefing: bool = False
+    briefing_details: Optional[str] = None
+    value: str = "Not Specified (RFQ/Tender)"  # eTenders rarely lists price upfront
+    required_docs: List[str] = Field(default_factory=lambda: ["CSD Report", "SARS TCS PIN", "MBD 4", "MBD 6.1"])
+    documents: List[TenderDocument] = Field(default_factory=list)
 
 class EncryptedCredential(BaseModel):
-    service_name: str
+    service_name: str  # e.g., "SARS_eFiling", "CSD_Portal"
     ciphertext: str
     created_at: str = Field(default_factory=lambda: datetime.now().isoformat())
     key_fingerprint: str
@@ -60,3 +79,16 @@ class SMMEProfile(BaseModel):
     location: str = "Batho, Bloemfontein"
     compliance: ComplianceStatus = Field(default_factory=ComplianceStatus)
     financials: FinancialOverview = Field(default_factory=FinancialOverview)
+
+class RAGDocument(BaseModel):
+    doc_id: str
+    title: str
+    doc_type: str  # "REGULATION", "PDF_UPLOAD", "IMAGE_UPLOAD", "TEXT_NOTE"
+    content: str
+    metadata: Dict[str, Any] = Field(default_factory=dict)
+    user_id: Optional[str] = None
+    chunk_id: Optional[str] = None
+    parent_doc_id: Optional[str] = None
+    chunk_index: int = 0
+    embedding: Optional[List[float]] = None
+    created_at: str = Field(default_factory=lambda: datetime.now().isoformat())
