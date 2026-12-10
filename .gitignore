@@ -3,12 +3,14 @@
 .env
 .adk/
 .streamlit/
+/__pycache__/
+/rag/__pycache__/
 venv/
-agents/__pychache__/
-core/__pychache__/
-data/__pychache__/
-src/__pychache__/
-tools/__pychache__/
+/agents/__pychache__/
+/core/__pychache__/
+/data/__pychache__/
+/tools/__pychache__/
+/Test.py
 
 
 
